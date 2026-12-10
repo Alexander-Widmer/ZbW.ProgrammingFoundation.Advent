@@ -28,9 +28,15 @@ public static class Geschenkpapier
   public static decimal CalculatePaperArea(decimal widthCm, decimal heightCm)
   {
     // TODO: Fläche in cm² berechnen (Vorder- und Rückseite),
+    // ineffizient: decimal frontArea = widthCm * heightCm;
+    // ineffizient: decimal backArea = widthCm * heightCm;
+
+    decimal wholeArea = 2 * (widthCm * heightCm);
     //       mit SurchargeFactor multiplizieren
+    decimal surchargedWholeArea = wholeArea * SurchargeFactor;
     //       und durch SquareCentimetersPerSquareMeter teilen.
-    throw new NotImplementedException("TODO: CalculatePaperArea implementieren");
+    decimal areaSquareMeters = surchargedWholeArea / SquareCentimetersPerSquareMeter;
+    return areaSquareMeters;
   }
 
   /// <summary>
@@ -41,7 +47,8 @@ public static class Geschenkpapier
   public static decimal CalculatePrice(decimal areaSquareMeters)
   {
     // TODO: Fläche × PricePerSquareMeter
-    throw new NotImplementedException("TODO: CalculatePrice implementieren");
+    decimal price = areaSquareMeters * PricePerSquareMeter;
+    return price;
   }
 
   /// <summary>
@@ -52,13 +59,24 @@ public static class Geschenkpapier
     // TODO 1: Breite einlesen
     //         Console.Write("Breite in cm: ");
     //         if (!decimal.TryParse(Console.ReadLine(), out decimal widthCm)) { ... return; }
+    Console.WriteLine("Breite in cm eineben");
+    string? inputWidth = Console.ReadLine();
+    if (!decimal.TryParse(inputWidth, out decimal widthCm))
+    {
+      return;
+    }
 
     // TODO 2: Höhe einlesen (gleiche Technik wie TODO 1)
-
+    Console.WriteLine("Höhe in cm eineben");
+    string? inputHeight = Console.ReadLine();
+    if (!decimal.TryParse(inputHeight, out decimal heightCm))
+    {
+      return;
+    }
     // TODO 3: CalculatePaperArea und CalculatePrice aufrufen
-
+    decimal area = CalculatePaperArea(widthCm, heightCm);
+    decimal price = CalculatePrice(area);
     // TODO 4: Ergebnis ausgeben: $"Papier: {area:F2} m², Preis: {price:F2} CHF"
-
-    throw new NotImplementedException("TODO: Start implementieren");
+    Console.WriteLine($"Papier: {area:F2}m², Preis: {price:F2} CHF");
   }
 }

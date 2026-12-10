@@ -58,3 +58,10 @@ nunit-*.xml
 
 # JetBrains Rider
 .idea/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
